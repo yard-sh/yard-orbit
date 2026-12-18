@@ -301,7 +301,7 @@ sandbox a channel of its own (a second channel needs Pro):
     yard sandbox channel Preview --sandbox preview
     yard releases publish <tag> --channel Preview
     yard service open --sandbox preview                   team-only URL
-    yard channels set-current <tag> --channel Production  go live
+    yard releases promote <tag> --channel Production      go live
 
 A sandbox has its own database and its own simulated checkout, so Pro can be
 bought and used there without money moving.
