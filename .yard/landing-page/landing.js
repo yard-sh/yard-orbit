@@ -37,8 +37,8 @@
 
   // The pricing section is complete markup; this fills it in from
   // window.yard.project.tiers so the page never carries a price of its own.
-  // Tiers are matched by their stable key (settings.json pricing.tiers[].key):
-  // ids change with every pricing revision, names are display text.
+  // Tiers are matched by their stable key (settings.json pricing.tiers[].key);
+  // names are display text.
   function money(cents) {
     var dollars = cents / 100;
     return "$" + (Number.isInteger(dollars) ? dollars : dollars.toFixed(2));
@@ -69,7 +69,7 @@
     var toggle = document.getElementById("interval");
     var subscription = tier.pricing_model === "subscription";
     var discount = subscription ? tier.yearly_discount_percent || 0 : 0;
-    buy.dataset.tierId = tier.key;
+    buy.dataset.tier = tier.key;
     buy.textContent = "Get " + tier.name;
 
     function show(interval) {
@@ -107,15 +107,13 @@
     // Trials are per tier: the button only appears when this tier has one,
     // and it names this tier so the redirect starts the right trial.
     if (tier.free_trial && tier.free_trial.enabled) {
-      trial.dataset.tierId = tier.key;
+      trial.dataset.tier = tier.key;
       trial.textContent =
         "Start a " + (tier.free_trial.days || 14) + "-day free trial";
       trial.hidden = false;
     }
 
-    // Owned means "holds this tier", not just "signed in". Compare keys: a
-    // holder from an earlier pricing revision has a tier_id this page no
-    // longer lists.
+    // Owned means "holds this tier", not just "signed in".
     if (window.yard.ownership) {
       window.yard
         .ownership()
