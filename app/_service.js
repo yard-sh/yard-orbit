@@ -98,18 +98,18 @@ var MINUTE = 6e4;
 var HOUR = 60 * MINUTE;
 var DAY = 24 * HOUR;
 function planOf(headers) {
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   if (entitlement === "team") return "pro";
   if (entitlement !== "active" && entitlement !== "trial") return "free";
-  return headers.get("X-Yard-Tier-Key") === PRO_TIER ? "pro" : "free";
+  return headers.get("Yard-Tier-Key") === PRO_TIER ? "pro" : "free";
 }
 function effectivePlan(row, now = Date.now()) {
   if (!row || row.plan !== "pro") return "free";
   return row.pro_until == null || row.pro_until > now ? "pro" : "free";
 }
 async function identify(env, headers, id2) {
-  const email3 = headers.get("X-Yard-Email") || "";
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const email3 = headers.get("Yard-Email") || "";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   const plan = planOf(headers);
   const now = Date.now();
   const before = await env.DB.prepare("SELECT name, email, plan, pro_until, seen_at FROM users WHERE id = ?1").bind(id2).first();
@@ -13413,7 +13413,7 @@ var index_default = {
     if (url2.pathname === "/_service.js") return new Response("Not found", { status: 404 });
     if (!url2.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const started = Date.now();
-    const userId2 = request.headers.get("X-Yard-User-Id");
+    const userId2 = request.headers.get("Yard-User-Id");
     let response;
     try {
       response = userId2 ? await handleAPI(request, env, url2, userId2) : signedOut();

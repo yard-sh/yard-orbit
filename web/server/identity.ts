@@ -1,5 +1,5 @@
 // Who is asking. Yard Auth signs people in at the edge and hands this
-// service trusted X-Yard-* headers; there are no sessions or passwords here.
+// service trusted Yard-* headers; there are no sessions or passwords here.
 
 import { PRO_TIER, TRIAL_DAYS, type Plan } from "../shared/constants";
 import type { Me } from "../shared/types";
@@ -22,10 +22,10 @@ export interface Caller {
 // tier keyed PRO_TIER. Anything else, including a signed-in visitor with no
 // purchase at all, is Free.
 function planOf(headers: Headers): Plan {
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   if (entitlement === "team") return "pro";
   if (entitlement !== "active" && entitlement !== "trial") return "free";
-  return headers.get("X-Yard-Tier-Key") === PRO_TIER ? "pro" : "free";
+  return headers.get("Yard-Tier-Key") === PRO_TIER ? "pro" : "free";
 }
 
 // A stored snapshot is Pro until pro_until passes. Only trials carry one.
@@ -54,8 +54,8 @@ interface UserRow {
 // "trial", each visit carries it forward a day at a time. A trial that ends
 // while its owner stays away therefore runs out on its own.
 export async function identify(env: Env, headers: Headers, id: string): Promise<Caller> {
-  const email = headers.get("X-Yard-Email") || "";
-  const entitlement = (headers.get("X-Yard-Entitlement") || "none") as Caller["entitlement"];
+  const email = headers.get("Yard-Email") || "";
+  const entitlement = (headers.get("Yard-Entitlement") || "none") as Caller["entitlement"];
   const plan = planOf(headers);
   const now = Date.now();
   const before = await env.DB.prepare("SELECT name, email, plan, pro_until, seen_at FROM users WHERE id = ?1")

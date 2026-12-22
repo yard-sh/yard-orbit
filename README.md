@@ -51,7 +51,7 @@ Once it's live:
       shared/              constants, zod schemas and API types used by both sides
       server/              the backend
         index.ts           fetch handler and route table
-        identity.ts        X-Yard-* headers → the caller, and their plan snapshot
+        identity.ts        Yard-* headers → the caller, and their plan snapshot
         workspace.ts       workspaces, roles, plan limits
         refs.ts            foreign keys in a request must point inside the workspace
         select.ts · sql.ts the SELECTs behind each row type; WHERE and UPDATE builders
@@ -96,8 +96,8 @@ at `/<slug>/@<sandbox>/app/` in a sandbox.
 **Yard Auth is the only sign-in.** The service is `authenticated`, so the
 edge signs people in before any request arrives.
 
-- Requests carry trusted `X-Yard-User-Id`, `X-Yard-Email`,
-  `X-Yard-Entitlement` and `X-Yard-Tier-Key` headers. The service still
+- Requests carry trusted `Yard-User-Id`, `Yard-Email`,
+  `Yard-Entitlement` and `Yard-Tier-Key` headers. The service still
   answers `401 signed_out` without a user, as a backstop.
 - A session that lapses mid-use answers the app's fetches with a redirect. The
   fetch wrapper sees that and reloads the page, so the person signs back in
@@ -133,7 +133,7 @@ a workspace runs on its owner's snapshot.
 
 - Every request snapshots the caller's plan into `users.plan`. Members read
   the owner's.
-- Pro is the project's team (`X-Yard-Entitlement: team`), or an `active` or
+- Pro is the project's team (`Yard-Entitlement: team`), or an `active` or
   `trial` entitlement whose tier key is `pro`. That's `PRO_TIER` in
   `web/shared/constants.ts` and `key` on the tier in `.yard/settings.json`.
   Renaming the tier is safe; changing its key makes it a different tier.
@@ -216,7 +216,7 @@ local database and stamps identity headers from a persona.
 the tab to see a change.
 
 There is no sign-up screen and no login code in this repo: Yard Auth signs
-people in and hands the service trusted `X-Yard-*` headers. Locally, a
+people in and hands the service trusted `Yard-*` headers. Locally, a
 **persona** stands in for it, and each persona is a different person:
 
 | Persona     | Who they are                                      |
