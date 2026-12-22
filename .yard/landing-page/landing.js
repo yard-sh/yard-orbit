@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and the app:
-//   __yard/auth/me                    always 200: { authenticated, ... }
+//   __yard/auth/me                    always 200: { signed_in, ... }
 //   __yard/auth/logout?return=/       ends the Orbit session, back here
 // The app (app/) requires sign-in, so every "Start free" link is just app/:
 // Yard signs the visitor in on the way.
@@ -20,7 +20,7 @@
       return res.ok ? res.json() : null;
     })
     .then(function (me) {
-      if (!me || !me.authenticated) return;
+      if (!me || !me.signed_in) return;
       document.querySelectorAll("[data-open-app]").forEach(function (a) {
         a.textContent = "Open Orbit";
       });

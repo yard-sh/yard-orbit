@@ -259,8 +259,8 @@ local database through the yard dev control panel. It checks:
 
 ## Logging
 
-    yard service logs --since 2h
-    yard service logs --since 2h | grep deal.move
+    yard service logs --window 2h
+    yard service logs --window 2h | grep deal.move
 
 Every line starts with `[orbit]` and is one event:
 
@@ -290,7 +290,7 @@ paths included.
     yard releases publish <tag>         publish the draft, which makes it live
     yard service open                   print/open the live app URL
     yard db query "select stage, count(*) from deals group by stage"
-    yard service logs --since 2h
+    yard service logs --window 2h
 
 Nothing serves a draft release, so pushing is safe to repeat. Migrations apply
 themselves at deploy. To try a release before anyone else sees it, give a
